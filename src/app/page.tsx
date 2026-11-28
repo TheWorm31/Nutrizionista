@@ -369,8 +369,8 @@ export default function HomePage() {
 
       <main>
         {/* Hero Section */}
-        <section id="home" className="relative flex items-center grain-overlay hero-responsive"
-          style={{ marginTop: '80px', minHeight: 'calc(100vh - 80px)' }}>
+        <section id="home" className="relative flex items-center grain-overlay hero-responsive py-14 md:py-0 md:min-h-[calc(100vh-80px)]"
+          style={{ marginTop: '80px' }}>
 
           {/* Background image — visible only on desktop */}
           <div className="absolute inset-0 bg-cover bg-top hidden md:block"
@@ -455,8 +455,7 @@ export default function HomePage() {
           </div>
 
           {/* Bottom fade to ivory */}
-          <div className="absolute bottom-0 left-0 right-0" style={{
-            height: '120px',
+          <div className="absolute bottom-0 left-0 right-0 h-12 md:h-[120px]" style={{
             background: 'linear-gradient(to top, var(--ivory) 0%, transparent 100%)',
             zIndex: 2, pointerEvents: 'none'
           }} />
@@ -464,7 +463,7 @@ export default function HomePage() {
 
 
         {/* Chi Sono Section */}
-        <section id="chi-sono" className="section-padding" style={{ background: 'var(--ivory)' }}>
+        <section id="chi-sono" className="pt-8 pb-20 md:py-36" style={{ background: 'var(--ivory)' }}>
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-16 items-center">
 
