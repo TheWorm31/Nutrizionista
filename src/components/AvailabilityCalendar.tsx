@@ -91,12 +91,13 @@ export default function AvailabilityCalendar({ onSlotSelect, selectedSlot }: Cal
 
   const formatDate = (date: Date | string) => {
     const dateObj = date instanceof Date ? date : new Date(date)
-    return new Intl.DateTimeFormat('it-IT', {
+    const formatted = new Intl.DateTimeFormat('it-IT', {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
       day: 'numeric'
     }).format(dateObj)
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1)
   }
 
   const formatTime = (date: Date | string) => {
@@ -206,8 +207,8 @@ export default function AvailabilityCalendar({ onSlotSelect, selectedSlot }: Cal
 
       <div className="space-y-6">
         {Object.entries(groupedSlots).map(([dateKey, daySlots]) => (
-          <div key={dateKey} className="bg-white rounded-lg shadow-md p-6">
-            <h4 className="text-lg font-semibold text-gray-800 mb-4">
+          <div key={dateKey} className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
+            <h4 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">
               {formatDate(daySlots[0].start)}
             </h4>
             

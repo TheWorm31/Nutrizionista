@@ -400,18 +400,13 @@ export default function HomePage() {
 
 
             {/* Eyebrow */}
-            <div className="hero-title" style={{ marginBottom: '1rem' }}>
-              <span style={{
+            <div className="hero-title flex justify-center md:justify-start" style={{ marginBottom: '1rem' }}>
+              <span className="inline-flex items-center gap-2 text-[0.68rem] sm:text-xs font-semibold uppercase tracking-wider text-center md:text-left" style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
                 color: 'var(--hero-eyebrow)',
-                display: 'inline-flex', alignItems: 'center', gap: '0.6rem'
               }}>
-                <span style={{ display: 'inline-block', width: '28px', height: '1px', background: 'var(--hero-line)' }} />
-                Biologa Nutrizionista · Milano, Carugate
+                <span className="hidden sm:inline-block w-6 h-[1px]" style={{ background: 'var(--hero-line)' }} />
+                <span>Biologa Nutrizionista · Milano, Carugate</span>
               </span>
             </div>
 
@@ -871,9 +866,9 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
 
 
         {/* Prenotazione Online Section */}
-        <section id="prenota" className="section-padding" style={{ background: 'var(--cream)' }}>
-          <div className="container mx-auto px-6">
-            <div className="text-center reveal" style={{ marginBottom: '3rem' }}>
+        <section id="prenota" className="section-padding scroll-mt-24" style={{ background: 'var(--cream)' }}>
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="text-center reveal" style={{ marginBottom: '2.5rem' }}>
               <span className="eyebrow" style={{ justifyContent: 'center' }}>Prenotazione</span>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.9rem, 3.5vw, 2.75rem)', fontWeight: 600, color: 'var(--charcoal)', marginBottom: '1rem' }}>
                 Prenota la tua visita ora
@@ -887,64 +882,69 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
               
               {/* Stepper Navigation Bar */}
               {!bookingSuccess && (
-                <div className="flex items-center justify-center mb-8 gap-2 sm:gap-4 border-b border-gray-200 pb-6">
-                  {/* Step 1 Pill */}
-                  <button
-                    type="button"
-                    onClick={() => setBookingStep(1)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                      bookingStep === 1
-                        ? 'bg-plum text-white shadow-md'
-                        : 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
-                    }`}
-                  >
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                      bookingStep === 1 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
-                    }`}>1</span>
-                    <span>1. Servizio & Studio</span>
-                  </button>
+                <div className="w-full max-w-xl mx-auto mb-8 border-b border-gray-200 pb-5">
+                  <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-3">
+                    {/* Step 1 Pill */}
+                    <button
+                      type="button"
+                      onClick={() => setBookingStep(1)}
+                      className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs md:text-sm font-semibold transition-all ${
+                        bookingStep === 1
+                          ? 'bg-plum text-white shadow-md'
+                          : 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
+                      }`}
+                    >
+                      <span className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold shrink-0 ${
+                        bookingStep === 1 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
+                      }`}>1</span>
+                      <span className="sm:hidden truncate">Studio</span>
+                      <span className="hidden sm:inline">1. Servizio & Studio</span>
+                    </button>
 
-                  <span className="text-gray-300 hidden sm:inline">→</span>
+                    <span className="text-gray-300 hidden sm:inline text-xs">→</span>
 
-                  {/* Step 2 Pill */}
-                  <button
-                    type="button"
-                    disabled={!isBookingTypeSelected}
-                    onClick={() => isBookingTypeSelected && setBookingStep(2)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                      bookingStep === 2
-                        ? 'bg-plum text-white shadow-md'
-                        : isBookingTypeSelected
-                        ? 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
-                        : 'bg-gray-100 text-gray-400 opacity-60 cursor-not-allowed'
-                    }`}
-                  >
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                      bookingStep === 2 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
-                    }`}>2</span>
-                    <span>2. Data & Ora</span>
-                  </button>
+                    {/* Step 2 Pill */}
+                    <button
+                      type="button"
+                      disabled={!isBookingTypeSelected}
+                      onClick={() => isBookingTypeSelected && setBookingStep(2)}
+                      className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs md:text-sm font-semibold transition-all ${
+                        bookingStep === 2
+                          ? 'bg-plum text-white shadow-md'
+                          : isBookingTypeSelected
+                          ? 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
+                          : 'bg-gray-100 text-gray-400 opacity-60 cursor-not-allowed'
+                      }`}
+                    >
+                      <span className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold shrink-0 ${
+                        bookingStep === 2 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
+                      }`}>2</span>
+                      <span className="sm:hidden truncate">Data/Ora</span>
+                      <span className="hidden sm:inline">2. Data & Ora</span>
+                    </button>
 
-                  <span className="text-gray-300 hidden sm:inline">→</span>
+                    <span className="text-gray-300 hidden sm:inline text-xs">→</span>
 
-                  {/* Step 3 Pill */}
-                  <button
-                    type="button"
-                    disabled={!selectedSlot}
-                    onClick={() => selectedSlot && setBookingStep(3)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                      bookingStep === 3
-                        ? 'bg-plum text-white shadow-md'
-                        : selectedSlot
-                        ? 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
-                        : 'bg-gray-100 text-gray-400 opacity-60 cursor-not-allowed'
-                    }`}
-                  >
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                      bookingStep === 3 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
-                    }`}>3</span>
-                    <span>3. Dati & Conferma</span>
-                  </button>
+                    {/* Step 3 Pill */}
+                    <button
+                      type="button"
+                      disabled={!selectedSlot}
+                      onClick={() => selectedSlot && setBookingStep(3)}
+                      className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs md:text-sm font-semibold transition-all ${
+                        bookingStep === 3
+                          ? 'bg-plum text-white shadow-md'
+                          : selectedSlot
+                          ? 'bg-white text-gray-700 border border-gray-200 hover:border-plum/40'
+                          : 'bg-gray-100 text-gray-400 opacity-60 cursor-not-allowed'
+                      }`}
+                    >
+                      <span className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold shrink-0 ${
+                        bookingStep === 3 ? 'bg-white text-plum' : 'bg-gray-100 text-gray-600'
+                      }`}>3</span>
+                      <span className="sm:hidden truncate">Conferma</span>
+                      <span className="hidden sm:inline">3. Dati & Conferma</span>
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -1093,6 +1093,9 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                                   onClick={() => {
                                     setBookingServiceId(srv.id)
                                     setSelectedSlot(null)
+                                    setBookingStep(2)
+                                    const el = document.getElementById('prenota')
+                                    if (el) el.scrollIntoView({ behavior: 'smooth' })
                                   }}
                                   className={`p-4 rounded-xl border-2 text-left transition-all flex flex-col justify-between ${
                                     bookingServiceId === srv.id

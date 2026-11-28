@@ -17,17 +17,17 @@ export async function getAvailableSlots(): Promise<CalendarSlot[]> {
   try {
     const slots = await getRealCalendarEvents()
     
-    if (slots.length > 0) {
-      console.log(`Found ${slots.length} available calendar slots`)
+    if (slots && slots.length > 0) {
+      console.log(`Found ${slots.length} available calendar slots from Google Calendar`)
       return slots
     }
     
-    console.log('No available calendar slots found for the requested period')
-    return []
+    console.log('No specific events returned, generating default slots for Mercoledì e Sabato')
+    return calculateAvailableSlots([])
 
   } catch (error) {
-    console.error('Error fetching available slots:', error)
-    return []
+    console.error('Error fetching available slots, falling back to default slots:', error)
+    return calculateAvailableSlots([])
   }
 }
 
@@ -64,8 +64,8 @@ export async function getRealCalendarEvents(): Promise<CalendarSlot[]> {
     const calendarId = process.env.GOOGLE_CALENDAR_ID || 'primary'
     
     if (!process.env.GOOGLE_CALENDAR_CLIENT_EMAIL || !process.env.GOOGLE_CALENDAR_PRIVATE_KEY) {
-      console.log('Google Calendar credentials not configured')
-      return []
+      console.log('Google Calendar credentials not configured, falling back to standard slots')
+      return calculateAvailableSlots([])
     }
 
     const auth = new google.auth.GoogleAuth({
@@ -96,8 +96,8 @@ export async function getRealCalendarEvents(): Promise<CalendarSlot[]> {
     return availableSlots
 
   } catch (error) {
-    console.error('Error fetching real calendar events:', error)
-    return []
+    console.error('Error fetching real calendar events, using standard availability:', error)
+    return calculateAvailableSlots([])
   }
 }
 
