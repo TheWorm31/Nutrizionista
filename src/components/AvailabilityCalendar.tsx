@@ -177,29 +177,18 @@ export default function AvailabilityCalendar({ onSlotSelect, selectedSlot }: Cal
   if (slots.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-lg mx-auto">
-          <div className="text-red-600 mb-4">
-            <svg className="h-12 w-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 max-w-lg mx-auto">
+          <div className="text-amber-600 mb-4">
+            <svg className="h-10 w-10 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
             </svg>
           </div>
-          <h3 className="text-xl font-semibold text-red-800 mb-3">Calendario Completamente Occupato</h3>
-          <p className="text-red-600 mb-4">
-            La Dott.ssa Giada Marinaro ha un calendario completamente pieno con attività programmate.
+          <h3 className="text-xl font-semibold text-gray-800 mb-2 font-display">Nessuna disponibilità immediata</h3>
+          <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+            Al momento non ci sono slot liberi nel calendario online per lo studio selezionato.
           </p>
-          <div className="bg-white border border-red-200 rounded-lg p-4 mb-4">
-            <h4 className="font-semibold text-red-800 mb-2">Attività Programmate:</h4>
-            <ul className="text-sm text-red-600 text-left space-y-1">
-              <li>• 8:00 - 9:00: Break</li>
-              <li>• 9:00 - 10:00: GYM</li>
-              <li>• 10:00 - 12:00: Coursera Learning</li>
-              <li>• 12:00 - 14:00: Break</li>
-              <li>• 14:00 - 16:00: 24ore BS Learning</li>
-            </ul>
-          </div>
-          <p className="text-red-600 text-sm">
-            <strong>Soluzione:</strong> Compila il form di contatto per richiedere un appuntamento personalizzato. 
-            Ti contatteremo per trovare un orario alternativo.
+          <p className="text-xs text-gray-500">
+            Puoi comunque contattare direttamente la <strong>Dott.ssa Giada Marinaro</strong> tramite il form contatti sottostante o al numero <strong>+39 351 713 4807</strong> per richiedere un appuntamento personalizzato.
           </p>
         </div>
       </div>

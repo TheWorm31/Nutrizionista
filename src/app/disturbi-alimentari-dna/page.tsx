@@ -64,7 +64,6 @@ export default function DisturbiAlimentariDnaPage() {
             <Link href="/#chi-sono" className="nav-link">Chi Sono</Link>
             <Link href="/#metodo" className="nav-link">Il Mio Metodo</Link>
             <Link href="/#servizi" className="nav-link">Servizi</Link>
-            <Link href="/#tariffe" className="nav-link">Tariffe</Link>
             <Link href="/#recensioni" className="nav-link">Recensioni</Link>
             <Link href="/#prenota" className="btn-primary">Prenota una Visita</Link>
           </nav>
@@ -98,7 +97,6 @@ export default function DisturbiAlimentariDnaPage() {
               <Link href="/#chi-sono" className="nav-link" onClick={() => setIsMenuOpen(false)}>Chi Sono</Link>
               <Link href="/#metodo" className="nav-link" onClick={() => setIsMenuOpen(false)}>Il Mio Metodo</Link>
               <Link href="/#servizi" className="nav-link" onClick={() => setIsMenuOpen(false)}>Servizi</Link>
-              <Link href="/#tariffe" className="nav-link" onClick={() => setIsMenuOpen(false)}>Tariffe</Link>
               <Link href="/#recensioni" className="nav-link" onClick={() => setIsMenuOpen(false)}>Recensioni</Link>
               <Link 
                 href="/#prenota" 
@@ -168,19 +166,6 @@ export default function DisturbiAlimentariDnaPage() {
                     alt="Dott.ssa Giada Marinaro - Nutrizione per i DNA" 
                     className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  
-                  <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[var(--border)] shadow-xl">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[var(--plum)] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                        DCA
-                      </div>
-                      <div>
-                        <div className="font-bold text-sm text-[var(--charcoal)]">Formazione San Raffaele</div>
-                        <div className="text-xs text-[var(--muted)]">Specializzazione DCA & Équipe Multidisciplinare</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -241,19 +226,6 @@ export default function DisturbiAlimentariDnaPage() {
                     alt="Dott.ssa Giada Marinaro consulenza DNA" 
                     className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
-                  
-                  <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[var(--border)] shadow-xl">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[var(--plum)] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                        INFO
-                      </div>
-                      <div>
-                        <div className="font-bold text-sm text-[var(--charcoal)]">Rispetto dei tuoi tempi</div>
-                        <div className="text-xs text-[var(--muted)]">Nessuna forzatura o numero imposto dall'alto</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -510,7 +482,6 @@ export default function DisturbiAlimentariDnaPage() {
                   ['/#chi-sono','Chi Sono'],
                   ['/#metodo','Il Mio Metodo'],
                   ['/#servizi','Servizi'],
-                  ['/#tariffe','Tariffe'],
                   ['/#contatti','Contatti']
                 ].map(([href, label]) => (
                   <Link key={href} href={href} style={{
@@ -580,7 +551,7 @@ export default function DisturbiAlimentariDnaPage() {
             justifyContent: 'space-between', alignItems: 'center',
             fontSize: '0.8rem', color: 'rgba(255,255,255,0.35)'
           }}>
-            <p>© 2025 Dott.ssa Giada Marinaro. P.IVA 12345678901</p>
+            <p>© {new Date().getFullYear()} Dott.ssa Giada Marinaro. P.IVA 13913410968</p>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
               <Link href="/privacy" style={{ color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>Privacy Policy</Link>
               <Link href="/cookies" style={{ color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>Cookie Policy</Link>

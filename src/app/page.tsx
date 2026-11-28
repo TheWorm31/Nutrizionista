@@ -7,7 +7,7 @@ import 'react-phone-number-input/style.css'
 import AvailabilityCalendar from '@/components/AvailabilityCalendar'
 import CookieBanner from '@/components/CookieBanner'
 import CookieManager from '@/components/CookieManager'
-import PricingSection from '@/components/PricingSection'
+import SchisciaVideoPlayer from '@/components/SchisciaVideoPlayer'
 import { PRICING_SERVICES } from '@/config/pricing'
 import { CalendarSlot } from '@/lib/calendar'
 
@@ -31,7 +31,7 @@ export default function HomePage() {
     cognome: string
     email: string
     serviceName: string
-    servicePrice: string
+    servicePrice?: string
     visitType: string
     studio?: string
     slotStart: Date | string
@@ -44,6 +44,7 @@ export default function HomePage() {
     message: ''
   })
   const [bookingPhoneNumber, setBookingPhoneNumber] = useState<string | undefined>(undefined)
+  const [bookingHoneypot, setBookingHoneypot] = useState('')
   const [bookingErrors, setBookingErrors] = useState<{[key: string]: string}>({})
   const [isBookingSubmitting, setIsBookingSubmitting] = useState(false)
   const [bookingSuccess, setBookingSuccess] = useState(false)
@@ -56,6 +57,7 @@ export default function HomePage() {
     message: ''
   })
   const [phoneNumber, setPhoneNumber] = useState<string | undefined>(undefined)
+  const [contactHoneypot, setContactHoneypot] = useState('')
   const [errors, setErrors] = useState<{[key: string]: string}>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
@@ -64,25 +66,6 @@ export default function HomePage() {
   const calendarRef = useRef<HTMLDivElement>(null)
 
   const selectedServiceObj = PRICING_SERVICES.find(s => s.id === bookingServiceId) || PRICING_SERVICES[0]
-
-  const handleSelectServiceFromList = (serviceId: string) => {
-    setBookingSuccess(false)
-    setConfirmedBookingDetails(null)
-    setSelectedSlot(null)
-    if (serviceId === 'prima-visita' || serviceId === 'visita-controllo') {
-      setBookingServiceId(serviceId)
-      setBookingStudio('carugate')
-    } else {
-      setBookingServiceId('prima-visita')
-      setBookingStudio('milano')
-      window.open('https://prenota.studiopsicologiafacci.it/?utm_source=nutrizionista-a-milano.it', '_blank')
-    }
-    setBookingStep(1)
-    const el = document.getElementById('prenota')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
 
   const resetBookingFlow = () => {
     setBookingSuccess(false)
@@ -167,6 +150,12 @@ export default function HomePage() {
       newErrors.email = 'Inserisci un indirizzo email valido'
     }
 
+    if (!bookingFormData.message.trim()) {
+      newErrors.message = 'Il motivo della visita è obbligatorio'
+    } else if (bookingFormData.message.trim().length < 5) {
+      newErrors.message = 'Descrivi brevemente il motivo della visita (almeno 5 caratteri)'
+    }
+
     setBookingErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -227,7 +216,8 @@ export default function HomePage() {
           visitType: bookingVisitType,
           studio: bookingVisitType === 'presenza' ? bookingStudio : undefined,
           serviceName: selectedServiceObj.title,
-          servicePrice: selectedServiceObj.price
+          servicePrice: selectedServiceObj.price,
+          website: bookingHoneypot
         }),
       })
 
@@ -276,7 +266,8 @@ export default function HomePage() {
           cognome: formData.cognome,
           email: formData.email,
           telefono: phoneNumber,
-          messaggio: formData.message
+          messaggio: formData.message,
+          website: contactHoneypot
         }),
       })
 
@@ -334,7 +325,6 @@ export default function HomePage() {
             <a href="#chi-sono" className="nav-link">Chi Sono</a>
             <a href="#metodo" className="nav-link">Il Mio Metodo</a>
             <a href="#servizi" className="nav-link">Servizi</a>
-            <a href="#tariffe" className="nav-link">Tariffe</a>
             <a href="#recensioni" className="nav-link">Recensioni</a>
             <a href="#prenota" className="btn-primary">Prenota una Visita</a>
           </nav>
@@ -365,7 +355,6 @@ export default function HomePage() {
               <a href="#chi-sono" className="nav-link" onClick={() => setIsMenuOpen(false)}>Chi Sono</a>
               <a href="#metodo" className="nav-link" onClick={() => setIsMenuOpen(false)}>Il Mio Metodo</a>
               <a href="#servizi" className="nav-link" onClick={() => setIsMenuOpen(false)}>Servizi</a>
-              <a href="#tariffe" className="nav-link" onClick={() => setIsMenuOpen(false)}>Tariffe</a>
               <a href="#recensioni" className="nav-link" onClick={() => setIsMenuOpen(false)}>Recensioni</a>
               <a href="#prenota" className="btn-primary"
                 style={{ marginTop: '0.5rem', textAlign: 'center' }}
@@ -503,35 +492,6 @@ export default function HomePage() {
                   border: '1px solid rgba(184,150,90,0.25)',
                   pointerEvents: 'none'
                 }} />
-                {/* Floating credential badge */}
-                <div style={{
-                  position: 'absolute', bottom: '1.5rem', right: '-1rem',
-                  background: 'var(--ivory)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '1rem 1.25rem',
-                  boxShadow: 'var(--shadow-lg)',
-                  display: 'flex', alignItems: 'center', gap: '0.75rem'
-                }}>
-                  <div style={{
-                    width: '40px', height: '40px', borderRadius: '50%',
-                    background: 'linear-gradient(135deg, var(--plum) 0%, var(--plum-light) 100%)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-                  }}>
-                    <svg width="20" height="20" fill="none" stroke="#fff" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                        d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--charcoal)' }}>
-                      Biologa Nutrizionista
-                    </div>
-                    <div style={{ fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                      Abilitata all'esercizio
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Text */}
@@ -910,10 +870,6 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
         </section>
 
 
-        {/* Pricing Section */}
-        <PricingSection onSelectService={handleSelectServiceFromList} />
-
-
         {/* Prenotazione Online Section */}
         <section id="prenota" className="section-padding" style={{ background: 'var(--cream)' }}>
           <div className="container mx-auto px-6">
@@ -1010,7 +966,7 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                   <div className="bg-ivory border border-gray-200 rounded-2xl p-6 max-w-md mx-auto text-left space-y-3 text-sm">
                     <div className="flex justify-between border-b pb-2">
                       <span className="text-gray-500">Prestazione:</span>
-                      <span className="font-bold text-gray-800">{confirmedBookingDetails.serviceName} ({confirmedBookingDetails.servicePrice})</span>
+                      <span className="font-bold text-gray-800">{confirmedBookingDetails.serviceName}{confirmedBookingDetails.servicePrice ? ` (${confirmedBookingDetails.servicePrice})` : ''}</span>
                     </div>
                     <div className="flex justify-between border-b pb-2">
                       <span className="text-gray-500">Sede Visita:</span>
@@ -1091,7 +1047,7 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                           >
                             <div>
                               <div className="font-bold text-base">Osteopatia Brambilla</div>
-                              <div className="text-xs text-gray-500 mt-1">Via Garibaldi 23, Carugate (20061)</div>
+                              <div className="text-xs text-gray-500 mt-1">Via Garibaldi 23, Carugate (20061) · Disponibilità: Mercoledì e Sabato</div>
                             </div>
                             <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                               bookingStudio === 'carugate' ? 'border-plum bg-plum' : 'border-gray-300'
@@ -1149,7 +1105,9 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                                       <div className="font-bold text-base">{srv.title}</div>
                                       <div className="text-xs text-gray-500 mt-0.5 font-normal">⏱ {srv.duration}</div>
                                     </div>
-                                    <span className="font-bold text-lg font-display text-plum ml-2 whitespace-nowrap">{srv.price}</span>
+                                    {srv.price && (
+                                      <span className="font-bold text-lg font-display text-plum ml-2 whitespace-nowrap">{srv.price}</span>
+                                    )}
                                   </div>
                                   <p className="text-xs text-gray-600 line-clamp-2 mt-1">{srv.description}</p>
                                 </button>
@@ -1184,7 +1142,7 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                       {/* Summary pill + Edit button */}
                       <div className="bg-white p-4 rounded-xl border border-gray-200 flex flex-wrap items-center justify-between gap-3 text-sm">
                         <div className="flex items-center gap-3 flex-wrap">
-                          <span className="font-semibold text-gray-800">{selectedServiceObj.title} ({selectedServiceObj.price})</span>
+                          <span className="font-semibold text-gray-800">{selectedServiceObj.title}{selectedServiceObj.price ? ` (${selectedServiceObj.price})` : ''}</span>
                           <span className="text-xs bg-plum/10 text-plum px-2.5 py-1 rounded-full font-medium">
                             📍 Sede: Osteopatia Brambilla (Carugate)
                           </span>
@@ -1248,8 +1206,11 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                             <span className="font-bold text-gray-800">{selectedServiceObj.title}</span>
                           </div>
                           <div>
-                            <span className="text-gray-500 text-xs block">Tariffa:</span>
-                            <span className="font-bold text-plum font-display text-base">{selectedServiceObj.price}</span> <span className="text-xs text-gray-500">({selectedServiceObj.duration})</span>
+                            <span className="text-gray-500 text-xs block">{selectedServiceObj.price ? 'Tariffa:' : 'Durata:'}</span>
+                            {selectedServiceObj.price && (
+                              <span className="font-bold text-plum font-display text-base mr-1">{selectedServiceObj.price}</span>
+                            )}
+                            <span className="text-xs text-gray-500">({selectedServiceObj.duration})</span>
                           </div>
                           <div>
                             <span className="text-gray-500 text-xs block">Studio / Sede:</span>
@@ -1280,6 +1241,17 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                       )}
 
                       <form onSubmit={handleBookingSubmit} className="space-y-6">
+                        {/* Honeypot anti-spam (nascosto agli utenti reali) */}
+                        <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                          <input 
+                            type="text" 
+                            name="website" 
+                            tabIndex={-1} 
+                            autoComplete="off" 
+                            value={bookingHoneypot} 
+                            onChange={(e) => setBookingHoneypot(e.target.value)} 
+                          />
+                        </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div>
                             <label htmlFor="booking-nome" className="field-label font-semibold">Nome <span className="text-red-500">*</span></label>
@@ -1347,16 +1319,23 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                         </div>
 
                         <div>
-                          <label htmlFor="booking-message" className="field-label font-semibold">Messaggio / Note per la visita <span className="text-gray-400 text-sm font-normal">(opzionale)</span></label>
+                          <label htmlFor="booking-message" className="field-label font-semibold">
+                            Motivo della visita <span className="text-red-500">*</span>
+                          </label>
                           <textarea 
                             id="booking-message" 
                             rows={3} 
                             value={bookingFormData.message}
                             onChange={(e) => handleBookingInputChange('message', e.target.value)}
-                            className="field-input resize-vertical"
-                            placeholder="Se hai richieste particolari, patologie, o note da segnalare..." 
+                            className={`field-input resize-vertical ${bookingErrors.message ? 'border-red-500 ring-1 ring-red-500' : ''}`}
+                            placeholder="Descrivi brevemente il motivo della visita (es. percorso nutrizionale, dimagrimento, patologie, intolleranze, sport...)" 
                             maxLength={1000}
+                            required
                           />
+                          <div className="flex justify-between items-center mt-1">
+                            <div className="text-gray-400 text-xs">{bookingFormData.message.length}/1000 caratteri</div>
+                            {bookingErrors.message && <p className="text-red-500 text-sm">{bookingErrors.message}</p>}
+                          </div>
                         </div>
 
                         <div className="flex items-start space-x-3 pt-2">
@@ -1372,7 +1351,7 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                           className="w-full btn-primary text-lg py-4 shadow-gold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
                           style={{ borderRadius: 'var(--radius-lg)' }}
                         >
-                          {isBookingSubmitting ? 'Inviando la richiesta...' : `Conferma Prenotazione (${selectedServiceObj.price})`}
+                          {isBookingSubmitting ? 'Inviando la richiesta...' : `Conferma Prenotazione${selectedServiceObj.price ? ` (${selectedServiceObj.price})` : ''}`}
                         </button>
                       </form>
                     </div>
@@ -1492,6 +1471,17 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
                   )}
 
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Honeypot anti-spam (nascosto agli utenti reali) */}
+                    <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                      <input 
+                        type="text" 
+                        name="website" 
+                        tabIndex={-1} 
+                        autoComplete="off" 
+                        value={contactHoneypot} 
+                        onChange={(e) => setContactHoneypot(e.target.value)} 
+                      />
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="nome" className="field-label font-semibold">Nome <span className="text-red-500">*</span></label>
@@ -1613,66 +1603,92 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
               background: 'linear-gradient(135deg, var(--charcoal) 0%, var(--plum) 100%)',
               borderRadius: 'var(--radius-xl)',
               padding: 'clamp(2.5rem, 5vw, 4rem)',
-              display: 'flex', flexDirection: 'column', alignItems: 'center',
-              textAlign: 'center', position: 'relative', overflow: 'hidden',
+              position: 'relative', overflow: 'hidden',
               boxShadow: 'var(--shadow-xl)'
             }}>
-              {/* Decorative element */}
+              {/* Decorative background aura */}
               <div style={{
                 position: 'absolute', top: '-80px', right: '-80px',
-                width: '300px', height: '300px',
-                background: 'radial-gradient(ellipse, rgba(184,150,90,0.25) 0%, transparent 70%)',
+                width: '350px', height: '350px',
+                background: 'radial-gradient(ellipse, rgba(184,150,90,0.28) 0%, transparent 70%)',
                 borderRadius: '50%', pointerEvents: 'none'
               }} />
 
-              <div style={{
-                width: '72px', height: '72px', borderRadius: '50%',
-                background: 'rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                marginBottom: '1.5rem', fontSize: '2rem'
-              }}>🍱</div>
+              <div className="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+                {/* Left Column: Editorial & Info */}
+                <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+                  <div style={{
+                    width: '64px', height: '64px', borderRadius: '50%',
+                    background: 'rgba(255,255,255,0.12)',
+                    backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    marginBottom: '1.25rem', fontSize: '1.75rem'
+                  }}>🍱</div>
 
-              <span style={{
-                fontSize: '0.7rem', fontWeight: 500, letterSpacing: '0.14em',
-                textTransform: 'uppercase', color: 'var(--gold-light)',
-                display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem'
-              }}>
-                <span style={{ width: '20px', height: '1px', background: 'var(--gold-light)' }} />
-                Il mio format social
-                <span style={{ width: '20px', height: '1px', background: 'var(--gold-light)' }} />
-              </span>
-
-              <h2 style={{
-                fontFamily: 'var(--font-display)', fontWeight: 600,
-                fontSize: 'clamp(1.6rem, 3vw, 2.25rem)',
-                color: '#fff', marginBottom: '1rem'
-              }}>
-                "Sta Schiscia"
-              </h2>
-
-              <p style={{
-                color: 'rgba(255,255,255,0.72)', fontSize: '1rem',
-                lineHeight: 1.75, maxWidth: '56ch', marginBottom: '2rem',
-                position: 'relative', zIndex: 1
-              }}>
-                <strong>Sta Schiscia</strong> è il mio spazio dedicato a chi ha poco tempo ma non vuole rinunciare a mangiare bene. Idee pratiche, ricette equilibrate e consigli nutrizionali per trasformare la classica "schiscetta" in un alleato del benessere. 
-              </p>
-
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <a href="https://www.instagram.com/giadamarinaro_nutrizione/"
-                  target="_blank" rel="noopener noreferrer"
-                  className="btn-secondary" style={{ fontSize: '0.9rem', padding: '0.7rem 1.5rem' }}>
-                  Instagram
-                </a>
-                <a href="https://www.tiktok.com/@giadamarinaro_nutrizione"
-                  target="_blank" rel="noopener noreferrer"
-                  className="btn-ghost" style={{
-                    color: '#fff', borderColor: 'rgba(255,255,255,0.3)',
-                    fontSize: '0.9rem', padding: '0.7rem 1.5rem'
+                  <span style={{
+                    fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.14em',
+                    textTransform: 'uppercase', color: 'var(--gold-light)',
+                    display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem'
                   }}>
-                  TikTok
-                </a>
+                    <span style={{ width: '20px', height: '1px', background: 'var(--gold-light)' }} />
+                    Il mio format social
+                    <span style={{ width: '20px', height: '1px', background: 'var(--gold-light)' }} />
+                  </span>
+
+                  <h2 style={{
+                    fontFamily: 'var(--font-display)', fontWeight: 600,
+                    fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
+                    color: '#fff', marginBottom: '1rem', lineHeight: 1.2
+                  }}>
+                    "Sta Schiscia"
+                  </h2>
+
+                  <p style={{
+                    color: 'rgba(255,255,255,0.85)', fontSize: '1.02rem',
+                    lineHeight: 1.75, maxWidth: '54ch', marginBottom: '1.5rem'
+                  }}>
+                    <strong>Sta Schiscia</strong> è il mio spazio dedicato a chi ha poco tempo ma non vuole rinunciare a mangiare bene. Idee pratiche, ricette equilibrate e consigli nutrizionali per trasformare la classica "schiscetta" in un alleato concreto del tuo benessere quotidiano.
+                  </p>
+
+                  <ul className="space-y-2.5 mb-8 text-left text-sm text-white/90">
+                    <li className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-xs">✓</span>
+                      <span>Piatti unici bilanciati da portare al lavoro o all'università</span>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-xs">✓</span>
+                      <span>Idee pronte in meno di 15-20 minuti</span>
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-gold text-xs">✓</span>
+                      <span>Consigli su conservazione, porzioni e combinazioni alimentari</span>
+                    </li>
+                  </ul>
+
+                  <div className="flex gap-3 flex-wrap justify-center lg:justify-start">
+                    <a href="https://www.tiktok.com/@giadamarinaro_nutrizione"
+                      target="_blank" rel="noopener noreferrer"
+                      className="btn-secondary flex items-center gap-2"
+                      style={{ fontSize: '0.9rem', padding: '0.75rem 1.6rem' }}>
+                      <span>Segui su TikTok</span>
+                      <span>↗</span>
+                    </a>
+                    <a href="https://www.instagram.com/giadamarinaro_nutrizione/"
+                      target="_blank" rel="noopener noreferrer"
+                      className="btn-ghost flex items-center gap-2" style={{
+                        color: '#fff', borderColor: 'rgba(255,255,255,0.3)',
+                        fontSize: '0.9rem', padding: '0.75rem 1.6rem'
+                      }}>
+                      <span>Instagram</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Column: Interactive Reel Video Player */}
+                <div className="lg:col-span-5 flex justify-center w-full">
+                  <SchisciaVideoPlayer src="/videos/sta-schiscia.mp4" />
+                </div>
               </div>
             </div>
           </div>
@@ -1767,7 +1783,7 @@ La mia passione per lo sport nasce anche dall'esperienza personale: mi alleno re
             justifyContent: 'space-between', alignItems: 'center',
             fontSize: '0.8rem', color: 'rgba(255,255,255,0.35)'
           }}>
-            <p>© 2025 Dott.ssa Giada Marinaro. P.IVA 12345678901</p>
+            <p>© {new Date().getFullYear()} Dott.ssa Giada Marinaro. P.IVA 13913410968</p>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
               {[
                 ['Privacy Policy','/privacy'],

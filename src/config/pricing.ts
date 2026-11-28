@@ -1,8 +1,8 @@
 export interface PricingService {
   id: string
   title: string
-  price: string
-  priceValue: number
+  price?: string
+  priceValue?: number
   duration: string
   description: string
   features: string[]
@@ -15,8 +15,8 @@ export const PRICING_SERVICES: PricingService[] = [
   {
     id: 'prima-visita',
     title: 'Prima Visita Nutrizionale',
-    price: '120 €',
-    priceValue: 120,
+    price: '105 €',
+    priceValue: 105,
     duration: '60 min',
     popular: true,
     badge: 'Consigliata per iniziare',
@@ -33,9 +33,9 @@ export const PRICING_SERVICES: PricingService[] = [
   {
     id: 'visita-controllo',
     title: 'Visita di Controllo',
-    price: '70 €',
-    priceValue: 70,
-    duration: '30 min',
+    price: '55 €',
+    priceValue: 55,
+    duration: '40 min',
     description: 'Incontro periodico in studio per monitorare i progressi, valutare i risultati ottenuti e adattare il piano nutrizionale alle tue nuove esigenze.',
     features: [
       'Valutazione dei risultati e dei parametri corporei',
@@ -48,8 +48,6 @@ export const PRICING_SERVICES: PricingService[] = [
   {
     id: 'nutrizione-sportiva',
     title: 'Nutrizione Sportiva & Performance',
-    price: '140 €',
-    priceValue: 140,
     duration: '60 - 75 min',
     badge: 'Project Invictus',
     description: 'Percorso avanzato in studio per atleti e sportivi che desiderano ottimizzare prestazione fisica, recupero muscolare e ricomposizione corporea.',
@@ -65,8 +63,6 @@ export const PRICING_SERVICES: PricingService[] = [
   {
     id: 'dca-equilibrio',
     title: 'Percorso DCA & Equilibrio Alimentare',
-    price: '120 €',
-    priceValue: 120,
     duration: '60 min',
     description: 'Consulenza specialistica in studio ad approccio empatico e senza giudizio per ritrovare un rapporto sereno e consapevole con il cibo e il proprio corpo.',
     features: [

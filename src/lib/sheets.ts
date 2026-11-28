@@ -70,6 +70,17 @@ export async function ensureSheetHeaders(sheetsInstance?: any, spreadsheetIdPara
 // Automatically attempt header update on module initialization
 ensureSheetHeaders().catch(() => {})
 
+// Prevent Spreadsheet Formula Injection (CSV injection)
+function sanitizeSpreadsheetCell(value: any): string {
+  if (value === null || value === undefined) return ''
+  const str = String(value).trim()
+  // Prefix formula trigger characters (=, +, -, @, \t, \r) with ' so Google Sheets treats them as plain text
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return `'${str}`
+  }
+  return str
+}
+
 export async function appendToSheet(values: any[]) {
   try {
     const spreadsheetId = process.env.GOOGLE_SHEETS_ID
@@ -94,6 +105,9 @@ export async function appendToSheet(values: any[]) {
     // Ensure cell K1 ("Prestazione") exists
     await ensureSheetHeaders(sheets, spreadsheetId)
 
+    // Sanitize user inputs against formula injection
+    const sanitizedValues = values.map(sanitizeSpreadsheetCell)
+
     console.log('Attempting to append to sheet:', spreadsheetId)
 
     const response = await sheets.spreadsheets.values.append({
@@ -101,7 +115,7 @@ export async function appendToSheet(values: any[]) {
       range: 'A1', // Append row below existing content
       valueInputOption: 'USER_ENTERED',
       requestBody: {
-        values: [values],
+        values: [sanitizedValues],
       },
     })
 

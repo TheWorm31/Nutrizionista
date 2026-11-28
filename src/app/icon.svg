@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A54F34"/>
+      <stop offset="50%" stop-color="#9C4A2F"/>
+      <stop offset="100%" stop-color="#7B3620"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DDAD"/>
+      <stop offset="40%" stop-color="#D1AC6D"/>
+      <stop offset="100%" stop-color="#B38B42"/>
+    </linearGradient>
+    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAF5EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Rounded Squircle -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bgGrad)"/>
+  
+  <!-- Refined Inner Gold Border -->
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-opacity="0.85"/>
+
+  <!-- Botanical Nutrition Leaf (Biology & Wellbeing) -->
+  <path d="M84 27 C99 25 109 35 105 49 C93 49 83 41 84 27 Z" fill="url(#goldGrad)"/>
+  <path d="M84 27 C94 37 101 43 105 49" fill="none" stroke="#7B3620" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M78 44 C84 41 90 43 93 48" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Elegant Serif Letter "G" for Giada -->
+  <path d="M78 41 C73 35 66 32 58 32 C41 32 29 46 29 64 C29 82 41 96 58 96 C74 96 83 87 85 73 L58 73 L58 63 L95 63 C96 82 82 105 58 105 C34 105 18 86 18 64 C18 41 35 23 58 23 C70 23 81 28 88 36 L78 41 Z" fill="url(#whiteGrad)"/>
+
+  <!-- Golden Health Sparkle / Dot -->
+  <circle cx="70" cy="79" r="4" fill="url(#goldGrad)"/>
+</svg>

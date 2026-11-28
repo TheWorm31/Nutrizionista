@@ -15,7 +15,7 @@ A modern, responsive website for Dott.ssa Giada Marinaro, Biologa Nutrizionista,
 ## Demo Mode
 
 The application is currently configured to work in **demo mode** with:
-- **Email**: `wizliza@gmail.com` (both sender and recipient)
+- **Email**: `dottoressa.marinarog@gmail.com` (both sender and recipient)
 - **Calendar**: Sample availability slots (no Google Calendar integration required)
 - **Database**: Mock data storage (no Supabase required)
 
@@ -35,12 +35,12 @@ SUPABASE_SERVICE_ROLE_KEY="your-service-role-key"
 
 # Email Service (SendGrid)
 SENDGRID_API_KEY="SG.your_sendgrid_api_key"
-FROM_EMAIL="wizliza@gmail.com"
+FROM_EMAIL="dottoressa.marinarog@gmail.com"
 FROM_NAME="Dott.ssa Giada Marinaro"
 
 # Google Calendar Integration (Optional)
 GOOGLE_CALENDAR_API_KEY="your_google_api_key"
-GOOGLE_CALENDAR_ID="wizliza@gmail.com"
+GOOGLE_CALENDAR_ID="dottoressa.marinarog@gmail.com"
 GOOGLE_CALENDAR_CLIENT_EMAIL="your-service-account@your-project.iam.gserviceaccount.com"
 GOOGLE_CALENDAR_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY_HERE\n-----END PRIVATE KEY-----\n"
 
